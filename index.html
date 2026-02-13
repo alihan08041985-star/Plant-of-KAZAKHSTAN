@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="kz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora AI Kazakhstan Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🌿 Flora AI <span>Kazakhstan</span></div>
+        <div class="lang-switch">
+            <button onclick="changeLang('kz')" id="btn-kz" class="active">KZ</button>
+            <button onclick="changeLang('en')" id="btn-en">EN</button>
+        </div>
+    </header>
+
+    <div class="main-ai-chat">
+        <input type="text" id="generalQuery" placeholder="Өсімдіктер туралы сұраңыз...">
+        <button onclick="askGeneralAI()">🔍 AI Ask</button>
+        <div id="general-ai-answer" class="ai-bubble-main"></div>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" oninput="searchPlant()" placeholder="Аты немесе сипаттамасы...">
+    </div>
+
+    <main id="plant-grid"></main>
+
+    <div id="grow-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="m-name"></h2>
+            <p id="m-summary"></p>
+            <hr>
+            <div id="plant-visual">🌱</div>
+            <div class="progress-container"><div id="growth-fill"></div></div>
+            <p id="m-height-label"></p>
+
+            <div class="stats-grid">
+                <div class="stat-card"><span id="lbl-water"></span><br><span id="s-water"></span></div>
+                <div class="stat-card"><span id="lbl-health"></span><br><span id="s-health"></span>%</div>
+                <div class="stat-card"><span id="lbl-temp"></span><br><span id="s-temp"></span>°C</div>
+            </div>
+
+            <div class="controls">
+                <button onclick="updateStat('water')" id="btn-water-action"></button>
+                <button onclick="updateStat('sun')" id="btn-sun-action"></button>
+            </div>
+
+            <div class="ai-section">
+                <button id="ai-btn" onclick="askGemini()"></button>
+                <div id="ai-answer"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
